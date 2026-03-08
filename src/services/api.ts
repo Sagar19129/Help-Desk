@@ -69,19 +69,20 @@ initializeDemoData();
 // ============================================================
 
 /**
- * Login a user by email and password.
+ * Login a user by User ID (e.g. EMP001) and password.
  * REPLACE THIS WITH BACKEND API: POST /api/auth/login
  */
 export async function loginUser(
-  email: string,
+  userId: string,
   password: string
 ): Promise<User | null> {
   // Simulate network delay
   await new Promise((resolve) => setTimeout(resolve, 300));
 
   const users: User[] = JSON.parse(localStorage.getItem("users") || "[]");
+  // Find user by employeeId (case-insensitive) and password
   const user = users.find(
-    (u) => u.email === email && u.password === password
+    (u) => u.employeeId.toLowerCase() === userId.toLowerCase() && u.password === password
   );
 
   if (user) {
