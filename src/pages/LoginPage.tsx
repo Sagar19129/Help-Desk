@@ -31,6 +31,13 @@ const LoginPage = () => {
         return;
       }
 
+      // Check if the selected role matches the user's actual role
+      if (user.role !== role) {
+        setError(`This account is not registered as ${role === "employee" ? "an Employee" : role === "it" ? "an IT Person" : "an Admin"}`);
+        setLoading(false);
+        return;
+      }
+
       // Redirect based on user role
       if (user.role === "employee") navigate("/employee-dashboard");
       else if (user.role === "it") navigate("/it-dashboard");
