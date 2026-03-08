@@ -59,7 +59,31 @@ const LoginPage = () => {
             </div>
           )}
 
+          {/* Role Selector */}
           <div>
+            <label className="block text-sm font-medium mb-2">Login as</label>
+            <div className="grid grid-cols-3 gap-2">
+              {([
+                { value: "employee" as UserRole, label: "👤 Employee" },
+                { value: "it" as UserRole, label: "🛠️ IT Person" },
+                { value: "admin" as UserRole, label: "🔑 Admin" },
+              ]).map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => setRole(option.value)}
+                  className={`py-2 px-3 rounded-md text-sm font-medium border transition-colors ${
+                    role === option.value
+                      ? "bg-primary text-primary-foreground border-primary"
+                      : "bg-background text-foreground border-border hover:bg-accent"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
             <label className="block text-sm font-medium mb-1">Email</label>
             <input
               type="email"
